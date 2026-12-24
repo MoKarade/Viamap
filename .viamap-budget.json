@@ -1,0 +1,16 @@
+{
+  "monthKey": "2026-12",
+  "monthlyCapUsd": 5,
+  "ecoMode": true,
+  "counts": {
+    "ai_chat": 19,
+    "ai_grounding": 4,
+    "ai_embedding": 0,
+    "maps_3d_load": 63,
+    "maps_2d_load": 8,
+    "maps_place_details": 17,
+    "maps_place_photo": 15,
+    "maps_routes": 20
+  },
+  "updatedAt": "2026-12-24T16:31:54.564Z"
+}

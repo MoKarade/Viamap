@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outils &amp; Workflow de Style — HubPerso (@google)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --ff-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ff-sans: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ff-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Tokens @google (mode sombre par défaut) */
+  --bg: #0F1012;
+  --surface: #181A1E;
+  --surface-elevated: #22252B;
+  --text-primary: #E3E3E3;
+  --text-secondary: #C4C7C5;
+  --text-muted: #8E918F;
+  --divider: rgba(255, 255, 255, 0.08);
+  --accent: #A8C7FA;
+  --accent-light: #0B57D0;
+  --accent-tint: rgba(168, 199, 250, 0.12);
+  --positive: #81C995;
+  --positive-tint: rgba(129, 201, 149, 0.12);
+  --alert: #F28B82;
+  --alert-tint: rgba(242, 139, 130, 0.12);
+  --warning: #FDD663;
+  --warning-tint: rgba(253, 214, 99, 0.12);
+  --light-ref: #F6F8FC;
+
+  /* Géométrie M3 */
+  --r-inner: 12px;
+  --r-card: 20px;
+  --r-pill: 999px;
+
+  /* Mouvement */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: clip; }
+figure { margin: 0; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font: 400 15px/1.55 var(--ff-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+main.lumi-root {
+  --page-px: 16px;
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+  padding: 56px var(--page-px) 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+  container-type: inline-size;
+  container-name: lumi;
+}
+
+@media (min-width: 560px) {
+  main.lumi-root {
+    --page-px: 24px;
+    padding: 68px var(--page-px) 56px;
+  }
+}
+
+main.lumi-root > section,
+main.lumi-root > header {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Typographie */
+h1 {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: clamp(24px, 5.2vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0 0 10px;
+  text-wrap: balance;
+}
+
+.intro {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+h2 {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+
+h3 {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+p, ul, ol { margin: 0 0 10px; }
+p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+strong, b { font-weight: 500; color: var(--text-primary); }
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+code {
+  font-family: var(--ff-mono);
+  font-size: 13px;
+  color: var(--accent);
+  background: var(--accent-tint);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: rgba(227, 227, 227, 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  transition: color 180ms var(--ease), text-decoration-color 180ms var(--ease);
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Animations discrètes — opacity: 1 garanti */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes settleIn {
+    from { transform: translateY(8px); }
+    to { transform: translateY(0); }
+  }
+  main.lumi-root > section {
+    animation: settleIn 420ms var(--ease) both;
+  }
+  main.lumi-root > section:nth-of-type(2) { animation-delay: 40ms; }
+  main.lumi-root > section:nth-of-type(3) { animation-delay: 80ms; }
+  main.lumi-root > section:nth-of-type(4) { animation-delay: 120ms; }
+  main.lumi-root > section:nth-of-type(5) { animation-delay: 160ms; }
+}
+
+/* En-tête minimal */
+.head-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 500;
+  background: var(--surface-elevated);
+  color: var(--text-secondary);
+}
+
+.pill--accent {
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+.pill--pos {
+  background: var(--positive-tint);
+  color: var(--positive);
+}
+
+.pill--warn {
+  background: var(--warning-tint);
+  color: var(--warning);
+}
+
+.check-svg {
+  width: 15px;
+  height: 15px;
+  color: var(--positive);
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* KPI Strip (balanced 3×1) */
+.facts {
+  width: 100%;
+  margin: 14px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fact {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  padding: 14px 12px;
+  min-width: 0;
+}
+
+.fact b {
+  display: block;
+  font-family: var(--ff-display);
+  font-size: 21px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 2px;
+}
+
+.fact span {
+  display: block;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+/* Cartes plates sobres */
+.card {
+  width: 100%;
+  margin: 0;
+  background: var(--surface);
+  border-radius: var(--r-card);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: background-color 180ms var(--ease);
+}
+
+.card-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tool-card {
+  width: 100%;
+  background: var(--surface);
+  border-radius: var(--r-card);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: background-color 180ms var(--ease);
+}
+
+.tool-card:hover {
+  background: var(--surface-elevated);
+}
+
+.tool-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tool-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.tool-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.tool-meta {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-muted);
+  margin: 2px 0 0;
+}
+
+/* Liste dense séparateurs fins (socle technique) */
+.stack-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.stack-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 12px;
+  padding: 11px 0;
+  align-items: baseline;
+}
+
+.stack-row + .stack-row {
+  border-top: 1px solid var(--divider);
+}
+
+.stack-name {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stack-role {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+@container lumi (max-width: 440px) {
+  .stack-row {
+    grid-template-columns: 1fr;
+    gap: 3px;
+  }
+}
+
+/* Nuancier @google (2×4 mobile / 4×2 desktop) */
+.swatch-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@container lumi (min-width: 500px) {
+  .swatch-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.swatch {
+  background: var(--surface);
+  border-radius: var(--r-card);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.swatch-chip {
+  width: 100%;
+  height: 44px;
+  border-radius: var(--r-inner);
+  border: 1px solid var(--divider);
+}
+
+.swatch-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding-inline: 2px;
+}
+
+.swatch-name {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.swatch-hex {
+  font-family: var(--ff-mono);
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ligne typo & courbe */
+.token-specs {
+  width: 100%;
+  margin-top: 10px;
+  background: var(--surface);
+  border-radius: var(--r-card);
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 0;
+  flex-wrap: wrap;
+}
+
+.spec-row + .spec-row {
+  border-top: 1px solid var(--divider);
+}
+
+.spec-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.spec-val {
+  font-size: 14px;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.spec-val--display {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.spec-val--mono {
+  font-family: var(--ff-mono);
+  font-size: 13px;
+  color: var(--accent);
+}
+
+/* Plan d'action 3 étapes */
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+}
+
+.steps li {
+  counter-increment: step;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  margin: 0;
+}
+
+.steps li + li {
+  border-top: 1px solid var(--divider);
+}
+
+.steps li::before {
+  content: counter(step);
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-pill);
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.step-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.step-title {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.step-text {
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--text-secondary);
+}
+
+/* Callout sobre */
+.callout {
+  width: 100%;
+  background: var(--positive-tint);
+  border-radius: var(--r-inner);
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-primary);
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.callout .check-svg {
+  margin-top: 3px;
+}
+
+/* Sources */
+.sources {
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.sources li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<main class="lumi-root">
+  <header>
+    <div class="head-badges">
+      <span class="pill pill--accent">HubPerso · @google</span>
+      <span class="pill pill--pos">
+        <svg class="check-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 5.5L8.2 13.8L3.5 9.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Lecture seule
+      </span>
+    </div>
+    <h1>Outils &amp; Workflow de Style — HubPerso (@google)</h1>
+    <p class="intro">Référence compacte des outils hybrides, du socle minimal et des tokens partagés pour unifier les 12 apps du monorepo.</p>
+  </header>
+
+  <section>
+    <h2>Objectif : une seule source de vérité</h2>
+    <div class="card">
+      <p style="font-size: 15px; line-height: 1.55; color: var(--text-secondary); margin: 0;">Arrêter de retravailler le style à la main tous les jours. Une seule source centrale alimente les <strong>12 apps HubPerso</strong> et reste directement lisible par les agents IA (<strong>Antigravity</strong>, <strong>Gemini</strong>).</p>
+    </div>
+    <div class="facts">
+      <div class="fact">
+        <b>12</b>
+        <span>apps unifiées</span>
+      </div>
+      <div class="fact">
+        <b>1</b>
+        <span>source thème</span>
+      </div>
+      <div class="fact">
+        <b>3</b>
+        <span>étapes d'action</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Outils hybrides (manuel + IA)</h2>
+    <div class="card-stack">
+      <article class="tool-card">
+        <div class="tool-head">
+          <div class="tool-title-wrap">
+            <svg class="check-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 5.5L8.2 13.8L3.5 9.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3><a href="https://tweakcn.com/" target="_blank" rel="noopener noreferrer">tweakcn</a></h3>
+          </div>
+          <span class="pill pill--pos">1er choix</span>
+        </div>
+        <p class="tool-desc">Éditeur visuel avec curseurs en direct (couleurs, rayons, ombres, typo) et génération par prompt ou image. Export direct vers <code>Tailwind v4</code> et <code>shadcn/ui</code>.</p>
+        <p class="tool-meta">Idéal pour régler le thème global une seule fois.</p>
+      </article>
+
+      <article class="tool-card">
+        <div class="tool-head">
+          <div class="tool-title-wrap">
+            <svg class="check-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 5.5L8.2 13.8L3.5 9.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3><a href="https://stitch.google.com/" target="_blank" rel="noopener noreferrer">Google Stitch</a></h3>
+          </div>
+          <span class="pill pill--accent">Google Labs · Gratuit</span>
+        </div>
+        <p class="tool-desc">Canevas visuel IA pour explorer et ajuster les écrans rapidement. Import et export d'un fichier <code>DESIGN.md</code> lisible directement par les agents de code.</p>
+      </article>
+
+      <article class="tool-card">
+        <div class="tool-head">
+          <div class="tool-title-wrap">
+            <h3>Subframe / Pencil</h3>
+          </div>
+          <span class="pill">pen.dev</span>
+        </div>
+        <p class="tool-desc">Canevas relié au dépôt où la retouche manuelle cohabite en direct avec les modifications du même design par ton agent IA.</p>
+      </article>
+
+      <article class="tool-card">
+        <div class="tool-head">
+          <div class="tool-title-wrap">
+            <h3>Figma Make / Framer</h3>
+          </div>
+          <span class="pill pill--warn">Plus lourd</span>
+        </div>
+        <p class="tool-desc">Complets pour le visuel pur et la génération IA, mais plus lourds à maintenir au quotidien pour un monorepo de 12 apps.</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Socle technique minimal</h2>
+    <div class="card">
+      <p style="font-size: 13px; color: var(--text-muted); margin: 0;">Approche standard des équipes derrière Linear, Stripe, Vercel et Raycast.</p>
+      <div class="stack-list">
+        <div class="stack-row">
+          <span class="stack-name">Tailwind CSS v4</span>
+          <span class="stack-role">Variables centrales via <code>@theme</code> partagées sans duplication.</span>
+        </div>
+        <div class="stack-row">
+          <span class="stack-name">shadcn/ui</span>
+          <span class="stack-role">Composants accessibles prêts à l'emploi sur Radix UI / Base UI.</span>
+        </div>
+        <div class="stack-row">
+          <span class="stack-name">Motion</span>
+          <span class="stack-role">Transitions sobres respectant <code>prefers-reduced-motion</code>.</span>
+        </div>
+        <div class="stack-row">
+          <span class="stack-name">Lucide Icons</span>
+          <span class="stack-role">Jeu d'icônes homogène au trait fin sur toutes les vues.</span>
+        </div>
+      </div>
+      <div class="callout">
+        <svg class="check-svg" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16.5 5.5L8.2 13.8L3.5 9.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Un fichier central <code>tokens.json</code> (ou CSS <code>@theme</code>) partagé entre les 12 apps, accompagné d'une page interne de référence visuelle.</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Rappel visuel des tokens @google</h2>
+    <div class="swatch-grid">
+      <figure class="swatch">
+        <div class="swatch-chip" style="background: #0F1012;"></div>
+        <figcaption class="swatch-info">
+          <span class="swatch-name">Fond</span>
+          <span class="swatch-hex">#0F1012</span>
+        </figcaption>
+      </figure>
+      <figure class="swatch">
+        <div class="swatch-chip" style="background: #181A1E;"></div>
+        <figcaption class="swatch-info">
+          <span class="swatch-name">Cartes</span>
+          <span class="swatch-hex">#181A1E</span>
+        </figcaption>
+      </figure>
+      <figure class="swatch">
+        <div class="swatch-chip" style="background: #F6F8FC;"></div>
+        <figcaption class="swatch-info">
+          <span class="swatch-name">Fond clair réf.</span>
+          <span class="swatch-hex">#F6F8FC</span>
+        </figcaption>
+      </figure>
+      <figure class="swatch">
+        <div class="swatch-chip" style="background: #A8C7FA;"></div>
+        <figcaption class="swatch-info">
+          <span class="swatch-name">Accent sombre</span>
+          <span class="swatch-hex">#A8C7FA</span>
+        </figcaption>
+      </figure>
+      <figure class="swatch">
+        <div class="swatch-chip" style="background: #0B57D0;"></div>
+        <figcaption class="swatch-info">
+          <span class="swatch-name">Accent clair</span>
+          <span class="swatch-hex">#0B57D0</span>
+        </figcaption>
+      </figure>
+      <figure class="swatch">
+        <div class="swatch-chip" style="background: #81C995;"></div>
+        <figcaption class="swatch-info">
+          <span class="swatch-name">Positif</span>
+          <span class="swatch-hex">#81C995</span>
+        </figcaption>
+      </figure>
+      <figure class="swatch">
+        <div class="swatch-chip" style="background: #F28B82;"></div>
+        <figcaption class="swatch-info">
+          <span class="swatch-name">Alerte</span>
+          <span class="swatch-hex">#F28B82</span>
+        </figcaption>
+      </figure>
+      <figure class="swatch">
+        <div class="swatch-chip" style="background: #FDD663;"></div>
+        <figcaption class="swatch-info">
+          <span class="swatch-name">Attention</span>
+          <span class="swatch-hex">#FDD663</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="token-specs">
+      <div class="spec-row">
+        <span class="spec-label">Titres</span>
+        <span class="spec-val spec-val--display">Plus Jakarta Sans · 700 · -0.02em</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-label">Corps &amp; chiffres</span>
+        <span class="spec-val">Roboto · 400 / 500 · tabular-nums</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-label">Rayons M3</span>
+        <span class="spec-val tnum">12px interne · 20px cartes · 999px pastilles</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-label">Courbe de mouvement</span>
+        <span class="spec-val spec-val--mono">cubic-bezier(0.22, 1, 0.36, 1)</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Plan d'action en 3 étapes</h2>
+    <div class="card">
+      <ol class="steps">
+        <li>
+          <div class="step-body">
+            <span class="step-title">Ajuster le thème dans tweakcn</span>
+            <span class="step-text">Régler la palette @google et les rayons une seule fois, puis exporter le thème Tailwind v4.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-body">
+            <span class="step-title">Documenter dans un seul <code>DESIGN.md</code></span>
+            <span class="step-text">Consigner les règles visuelles et les tokens dans un format directement compatible Google Stitch et Antigravity.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-body">
+            <span class="step-title">Ajouter un garde-fou en CI</span>
+            <span class="step-text">Bloquer automatiquement toute couleur écrite en dur hors du thème central dans les 12 apps.</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://tweakcn.com/" target="_blank" rel="noopener noreferrer">tweakcn — éditeur visuel de thèmes Tailwind v4 / shadcn/ui</a></li>
+      <li><a href="https://stitch.google.com/" target="_blank" rel="noopener noreferrer">Google Stitch — canevas visuel IA (Google Labs)</a></li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>

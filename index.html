@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Viamap — Cartes, Itinéraires &amp; Voyages</title>
+    <meta
+      name="description"
+      content="Planificateur de voyages et d'itinéraires multimodaux style Google Maps avec suivi GPS Takeout, mode hors-ligne complet, Google Workspace et assistant personnel IA."
+    />
+    <meta property="og:title" content="Viamap" />
+    <meta
+      property="og:description"
+      content="Planificateur de voyages et d'itinéraires multimodaux style Google Maps avec suivi GPS Takeout, mode hors-ligne complet, Google Workspace et assistant personnel IA."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0F1012" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Viamap" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background-color: #0f1012;
+        color: #e3e3e3;
+        font-family: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      #root {
+        height: 100%;
+      }
+      .viamap-boot-shell {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 24px;
+        text-align: center;
+      }
+      .viamap-boot-spinner {
+        width: 28px;
+        height: 28px;
+        border-radius: 999px;
+        border: 3px solid rgba(168, 199, 250, 0.22);
+        border-top-color: #a8c7fa;
+        animation: viamap-spin 0.85s linear infinite;
+      }
+      @keyframes viamap-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="viamap-boot-shell" id="viamap-boot-shell">
+        <div class="viamap-boot-spinner" aria-hidden="true"></div>
+        <div style="font-size: 14px; font-weight: 500; color: #c4c7c5">
+          Chargement de Viamap...
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var bootFailed = false;
+        function safeSessionGet(k) {
+          try { return window.sessionStorage.getItem(k); } catch (e) { return null; }
+        }
+        function safeSessionSet(k, v) {
+          try { window.sessionStorage.setItem(k, v); } catch (e) {}
+        }
+        async function purgeCachesAndReload() {
+          try {
+            if ('serviceWorker' in navigator) {
+              var regs = await navigator.serviceWorker.getRegistrations();
+              await Promise.all(regs.map(function (r) { return r.unregister(); }));
+            }
+          } catch (e) {}
+          try {
+            if ('caches' in window) {
+              var keys = await caches.keys();
+              await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+            }
+          } catch (e) {}
+          var url = new URL(window.location.href);
+          url.searchParams.set('_r', String(Date.now()));
+          window.location.replace(url.toString());
+        }
+        function showBootRecovery(reason) {
+          if (window.__VIAMAP_MOUNTED__ || bootFailed) return;
+          bootFailed = true;
+          // Auto-recover once on transient stale chunk / 504 Outdated Optimize Dep
+          if (!safeSessionGet('viamap_boot_retried')) {
+            safeSessionSet('viamap_boot_retried', '1');
+            void purgeCachesAndReload();
+            return;
+          }
+          var root = document.getElementById('root');
+          if (!root) return;
+          root.innerHTML =
+            '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#0F1012;color:#E3E3E3;">' +
+            '<div style="max-width:420px;width:100%;background:#181A1E;border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:24px;text-align:left;">' +
+            '<h2 style="margin:0 0 8px;font-size:17px;font-weight:700;">Viamap n’a pas pu démarrer</h2>' +
+            '<p style="margin:0 0 16px;font-size:13px;color:#C4C7C5;line-height:1.5;">' +
+            (reason ? String(reason).replace(/</g, '&lt;').slice(0, 220) : 'Un fichier en cache empêche le chargement de l’application.') +
+            '</p>' +
+            '<button id="viamap-boot-retry" type="button" style="height:40px;padding:0 18px;border:none;border-radius:999px;background:#8AB4F8;color:#0F1012;font-size:13px;font-weight:700;cursor:pointer;">Vider le cache et recharger</button>' +
+            '</div></div>';
+          var btn = document.getElementById('viamap-boot-retry');
+          if (btn) {
+            btn.addEventListener('click', function () {
+              try { window.sessionStorage.removeItem('viamap_boot_retried'); } catch (e) {}
+              void purgeCachesAndReload();
+            });
+          }
+        }
+        window.addEventListener(
+          'error',
+          function (ev) {
+            if (window.__VIAMAP_MOUNTED__) return;
+            var msg = (ev && ev.message) || (ev && ev.target && ev.target.src ? 'Échec chargement : ' + ev.target.src : 'Erreur de démarrage');
+            showBootRecovery(msg);
+          },
+          true,
+        );
+        window.addEventListener('unhandledrejection', function (ev) {
+          if (window.__VIAMAP_MOUNTED__) return;
+          var r = ev && ev.reason;
+          showBootRecovery((r && r.message) || String(r || 'Erreur de chargement'));
+        });
+        window.setTimeout(function () {
+          if (!window.__VIAMAP_MOUNTED__) {
+            showBootRecovery('Délai de chargement dépassé (cache ou réseau).');
+          }
+        }, 12000);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

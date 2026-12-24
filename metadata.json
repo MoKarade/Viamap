@@ -1,0 +1,6 @@
+{
+  "name": "Viamap",
+  "description": "Planificateur de voyages et d'itinéraires multimodaux style Google Maps avec suivi GPS Takeout, mode hors-ligne complet, Google Workspace et assistant personnel IA.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

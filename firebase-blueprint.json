@@ -1,0 +1,179 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile and travel preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "preferredUnit": { "type": "string", "enum": ["metric", "imperial"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "preferredUnit", "createdAt", "updatedAt"]
+    },
+    "Trip": {
+      "title": "Trip",
+      "description": "A planned vacation or multi-stage travel itinerary",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "destination": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "startDate": { "type": "string", "maxLength": 32 },
+        "endDate": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["draft", "planned", "active", "completed"] },
+        "budgetCurrency": { "type": "string", "maxLength": 8 },
+        "budgetTarget": { "type": "number" },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "offlineCached": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "destination",
+        "startDate",
+        "endDate",
+        "status",
+        "budgetCurrency",
+        "budgetTarget",
+        "offlineCached",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Waypoint": {
+      "title": "Waypoint",
+      "description": "A planned stop, POI, hike trailhead, hotel, or airport in a trip",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tripId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 300 },
+        "category": { "type": "string", "enum": ["hike", "sight", "hotel", "restaurant", "transport", "flight", "other"] },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "dayNumber": { "type": "number" },
+        "travelMode": { "type": "string", "enum": ["HIKING", "WALKING", "BICYCLING", "DRIVING", "TRANSIT", "FLIGHT"] },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "placeId": { "type": "string", "maxLength": 200 },
+        "estimatedCost": { "type": "number" },
+        "startTime": { "type": "string", "maxLength": 8 },
+        "durationMin": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "tripId",
+        "name",
+        "category",
+        "lat",
+        "lng",
+        "dayNumber",
+        "travelMode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TripNote": {
+      "title": "TripNote",
+      "description": "Instant-sync travel note, place dossier, or saved Deep Research report",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tripId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "content": { "type": "string", "maxLength": 25000 },
+        "category": { "type": "string", "enum": ["note", "research", "booking", "checklist"] },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "tripId", "title", "content", "category", "tags", "createdAt", "updatedAt"]
+    },
+    "RecordedTrack": {
+      "title": "RecordedTrack",
+      "description": "Imported Google Takeout, GPX, or GeoJSON recorded GPS track",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tripId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "sourceFormat": { "type": "string", "enum": ["takeout", "gpx", "geojson", "live"] },
+        "travelMode": { "type": "string", "enum": ["HIKING", "WALKING", "BICYCLING", "DRIVING", "TRANSIT", "FLIGHT"] },
+        "distanceKm": { "type": "number" },
+        "elevationGainM": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "pointCount": { "type": "number" },
+        "startedAt": { "type": "string", "maxLength": 64 },
+        "endedAt": { "type": "string", "maxLength": 64 },
+        "sampledPoints": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "tripId",
+        "name",
+        "sourceFormat",
+        "travelMode",
+        "distanceKm",
+        "elevationGainM",
+        "durationMinutes",
+        "pointCount",
+        "sampledPoints",
+        "createdAt"
+      ]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Trip budget line item or confirmation invoice extracted from Workspace",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tripId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "category": { "type": "string", "enum": ["flight", "lodging", "food", "transport", "activity", "gear", "other"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 8 },
+        "date": { "type": "string", "maxLength": 32 },
+        "sourceRef": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "tripId", "title", "category", "amount", "currency", "date", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private authenticated user profile document"
+    },
+    "/trips/{tripId}": {
+      "schema": { "$ref": "#/entities/Trip" },
+      "description": "User vacation and travel plans"
+    },
+    "/trips/{tripId}/waypoints/{waypointId}": {
+      "schema": { "$ref": "#/entities/Waypoint" },
+      "description": "Planned route waypoints and stops inside a trip"
+    },
+    "/trips/{tripId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/TripNote" },
+      "description": "Instant-sync travel notes and Deep Research dossiers"
+    },
+    "/trips/{tripId}/tracks/{trackId}": {
+      "schema": { "$ref": "#/entities/RecordedTrack" },
+      "description": "Imported Google Takeout, GPX, or GeoJSON trajectories"
+    },
+    "/trips/{tripId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Budget entries and travel invoices"
+    }
+  }
+}
